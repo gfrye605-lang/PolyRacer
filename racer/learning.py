@@ -11,15 +11,14 @@ from __future__ import annotations
 import json
 import logging
 import math
-import os
 import random
-import tempfile
 from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
 from panda3d.core import Vec3
 
 from .physics import DT, Controls, Race, max_yaw
+from .storage import write_json
 from .tracks import Track
 
 LOG = logging.getLogger(__name__)
@@ -340,6 +339,7 @@ class Learner:
         return self.directory / f"{self.track.key}-{self.model}.json"
 
     def _fresh(self) -> None:
+        self.save_error = ""
         self.stats = Stats()
         self.exploration = 0.4
         self.elite = Policy([Preference() for _ in range(self.count)])
@@ -421,22 +421,14 @@ class Learner:
             losses=self.losses,
             exploration=self.exploration,
         )
-        temp = None
         try:
-            self.directory.mkdir(parents=True, exist_ok=True)
-            with tempfile.NamedTemporaryFile(
-                "w", encoding="utf-8", dir=self.directory, delete=False
-            ) as f:
-                temp = Path(f.name)
-                json.dump(data, f, allow_nan=False, separators=(",", ":"))
-            os.replace(temp, self.path)
+            write_json(self.path, data)
+            self.save_error = ""
             return True
-        except OSError:
+        except OSError as exc:
+            self.save_error = str(exc)
             LOG.exception("Cannot save driving policy %s", self.path)
             return False
-        finally:
-            if temp:
-                temp.unlink(missing_ok=True)
 
     def load(self) -> bool:
         self._fresh()
