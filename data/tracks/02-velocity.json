@@ -1,0 +1,47 @@
+{
+  "name": "Velocity",
+  "theme": 1,
+  "width": 22,
+  "difficulty": "Easy",
+  "medals": [
+    39,
+    45,
+    55
+  ],
+  "pieces": [
+    {
+      "type": "straight",
+      "length": 420,
+      "checkpoint": true
+    },
+    {
+      "type": "right",
+      "length": 340,
+      "angle": 90
+    },
+    {
+      "type": "straight",
+      "length": 240,
+      "checkpoint": true
+    },
+    {
+      "type": "left",
+      "length": 290,
+      "angle": 75
+    },
+    {
+      "type": "straight",
+      "length": 390,
+      "checkpoint": true
+    },
+    {
+      "type": "right",
+      "length": 280,
+      "angle": 90
+    },
+    {
+      "type": "straight",
+      "length": 300
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "Switchback",
+  "theme": 3,
+  "width": 19,
+  "difficulty": "Medium",
+  "medals": [
+    30,
+    36,
+    45
+  ],
+  "pieces": [
+    {
+      "type": "straight",
+      "length": 160
+    },
+    {
+      "type": "right",
+      "length": 160,
+      "angle": 135
+    },
+    {
+      "type": "straight",
+      "length": 80,
+      "checkpoint": true
+    },
+    {
+      "type": "left",
+      "length": 190,
+      "angle": 180
+    },
+    {
+      "type": "straight",
+      "length": 130,
+      "checkpoint": true
+    },
+    {
+      "type": "right",
+      "length": 170,
+      "angle": 165
+    },
+    {
+      "type": "straight",
+      "length": 80,
+      "checkpoint": true
+    },
+    {
+      "type": "left",
+      "length": 140,
+      "angle": 105
+    },
+    {
+      "type": "straight",
+      "length": 100
+    }
+  ]
+}

@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local runs
+.polyracer/
+*.dmp
+*.exe
+.idea/
+.vscode/
+*.log
+screenshots/

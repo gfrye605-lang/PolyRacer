@@ -1,0 +1,19 @@
+[project]
+name = "polyracer"
+version = "0.1.0"
+description = "A 3D time trial racer and adaptive driving lab"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools]
+packages = ["racer"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[project.optional-dependencies]
+telemetry = ["nvidia-ml-py==13.580.82"]

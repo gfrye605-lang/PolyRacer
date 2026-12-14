@@ -1,0 +1,88 @@
+{
+  "name": "Apex",
+  "theme": 7,
+  "width": 16,
+  "difficulty": "Expert",
+  "medals": [
+    58,
+    68,
+    82
+  ],
+  "pieces": [
+    {
+      "type": "straight",
+      "length": 170
+    },
+    {
+      "type": "right",
+      "length": 150,
+      "angle": 90
+    },
+    {
+      "type": "straight",
+      "length": 120,
+      "checkpoint": true
+    },
+    {
+      "type": "bank_left",
+      "length": 200,
+      "angle": 120
+    },
+    {
+      "type": "straight",
+      "length": 290
+    },
+    {
+      "type": "loop"
+    },
+    {
+      "type": "straight",
+      "length": 130,
+      "checkpoint": true
+    },
+    {
+      "type": "rise",
+      "length": 230
+    },
+    {
+      "type": "straight",
+      "length": 150
+    },
+    {
+      "type": "jump"
+    },
+    {
+      "type": "straight",
+      "length": 120,
+      "checkpoint": true
+    },
+    {
+      "type": "right",
+      "length": 190,
+      "angle": 165
+    },
+    {
+      "type": "straight",
+      "length": 130
+    },
+    {
+      "type": "left",
+      "length": 140,
+      "angle": 120
+    },
+    {
+      "type": "straight",
+      "length": 130,
+      "checkpoint": true
+    },
+    {
+      "type": "bank_right",
+      "length": 210,
+      "angle": 120
+    },
+    {
+      "type": "straight",
+      "length": 200
+    }
+  ]
+}

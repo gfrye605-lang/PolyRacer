@@ -1,0 +1,46 @@
+{
+  "name": "Training Grounds",
+  "theme": 0,
+  "width": 24,
+  "difficulty": "Beginner",
+  "medals": [
+    25,
+    29,
+    37
+  ],
+  "pieces": [
+    {
+      "type": "straight",
+      "length": 180
+    },
+    {
+      "type": "right",
+      "length": 240,
+      "angle": 60
+    },
+    {
+      "type": "straight",
+      "length": 120,
+      "checkpoint": true
+    },
+    {
+      "type": "left",
+      "length": 260,
+      "angle": 75
+    },
+    {
+      "type": "straight",
+      "length": 180,
+      "checkpoint": true
+    },
+    {
+      "type": "right",
+      "length": 200,
+      "angle": 45
+    },
+    {
+      "type": "straight",
+      "length": 140
+    }
+  ]
+}
