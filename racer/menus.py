@@ -4,7 +4,6 @@ import math
 import pygame as pg
 from .canvas import NAVY, MID, DIM, MUTED, WHITE, RED, GOLD, TEAL, draw_map
 from .storage import COLORS, RESOLUTIONS, clock
-from .session import MODES, SPEEDS
 
 CAMERAS = ("Chase", "Close", "Hood", "Overhead")
 MEDALS = ("Gold", "Silver", "Bronze")
