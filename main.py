@@ -37,8 +37,8 @@ def train(job):
             f"{race.ticks / duration:.0f} steps/s",
             flush=True,
         )
-        if session.error or not session.ai.path.exists():
-            raise OSError(session.error or "Model was not saved")
+        if session.error or session.ai.save_error or not session.ai.path.exists():
+            raise OSError(session.error or session.ai.save_error or "Model was not saved")
 
 
 def validate():
@@ -81,6 +81,7 @@ def main():
     )
     parser.add_argument("--exploration", type=float, help="Override saved setting, 0 to 1")
     parser.add_argument("--model", choices=["A", "B", "C"], default="A")
+    parser.add_argument("--windowed", action="store_true", help="Recover with a 1280x720 window")
     parser.add_argument("--capture", type=Path, help="Directory for --smoke screenshots")
     args = parser.parse_args()
     if args.attempts < 0 or args.exploration is not None and not 0 <= args.exploration <= 1:

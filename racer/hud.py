@@ -18,6 +18,7 @@ def panel(app):
     c.box(808, 28, 442, 662, NAVY)
     c.box(808, 28, 442, 4, RED)
     c.text("AI LAB", 832, 73, 38, WHITE, 3)
+    c.button(937, 52, 108, 38, "Courses", "traincourses", size=15)
     c.button(1050, 52, 111, 38, "Analytics", "graph", size=15)
     c.button(1166, 52, 60, 38, "X", "closepanel")
     c.text("DRIVER", 832, 118, 15, MUTED, 1)
@@ -106,11 +107,11 @@ def draw(app):
         draw_map(c, t, (1104, 41, 124, 117), r.car.s, True)
         c.button(1090, 646, 160, 44, "T   /   AI Lab", "panel", size=16)
         if not automatic and r.time < 4:
-            c.box(432, 538, 416, 44, NAVY)
+            c.box(432, 364, 416, 44, NAVY)
             c.text(
                 "WASD  or  Arrows    /    Drive         SPACE    /    Drift",
                 640,
-                560,
+                386,
                 17,
                 WHITE,
                 1,

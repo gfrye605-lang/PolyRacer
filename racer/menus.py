@@ -103,8 +103,10 @@ def tracks(app):
     c = app.c
     header(
         c,
-        "SELECT COURSE",
-        "Choose a time trial. Beat the target times for gold, silver and bronze.",
+        "TRAIN ON A COURSE" if app.course_mode == "Learning" else "SELECT COURSE",
+        "Select a course to start learning in the current model slot."
+        if app.course_mode == "Learning"
+        else "Choose a time trial. Beat the target times for gold, silver and bronze.",
     )
     rows = app.library[app.page * 8 :][:8]
     for i, (t, _, _) in enumerate(rows):

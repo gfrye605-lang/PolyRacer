@@ -79,7 +79,7 @@ def read_settings(root: Path) -> dict:
             "camera": (0, 3),
             "fov": (55, 110),
             "resolution": (0, len(RESOLUTIONS) - 1),
-            "scale": (80, 110),
+            "scale": (80, 100),
         }
         if isinstance(raw, dict):
             for key, value in out.items():

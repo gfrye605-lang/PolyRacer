@@ -193,7 +193,7 @@ class Editor:
                 c.box(x, y, 2, 2, DIM)
         c.hit((46, 155, 731, 400), "ed:map")
         c.text(
-            f"{t.length:.0f} M     /     {len(t.checkpoints)} GATES     /     {len(t.pieces)} PIECES",
+            f"{t.length:.0f} M     /     {len(t.checkpoints)} GATE{'S' if len(t.checkpoints) != 1 else ''}     /     {len(t.pieces)} PIECES",
             66,
             132,
             17,
@@ -213,6 +213,7 @@ class Editor:
             (self.points[-1], "FINISH", WHITE),
         ]:
             pg.draw.circle(c.s, color, v, 9)
+            c.box(v[0] - 29, v[1] - 31, 58, 20, NAVY)
             c.text(label, v[0], v[1] - 21, 15, color, 1, "center")
         x = 798
         p = t.pieces[self.index]

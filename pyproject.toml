@@ -14,3 +14,6 @@ packages = ["racer"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+
+[project.optional-dependencies]
+telemetry = ["nvidia-ml-py==13.580.82"]

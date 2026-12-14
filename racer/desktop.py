@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pygame as pg
 import psutil
+from direct.showbase.DirectObject import DirectObject
 from panda3d.core import (
     AntialiasAttrib,
     CardMaker,
@@ -25,6 +26,7 @@ from .controls import Input
 from .editor import Editor
 from .ghosts import Replay, record_path
 from .learning import ray_distances
+from .metrics import gpu_usage
 from .physics import Car
 from .scenery import Scenery
 from .session import Session, StepClock, SPEEDS
@@ -33,7 +35,7 @@ from .tracks import builtin_tracks, load_track
 from .vehicle import Fleet
 
 
-class Game:
+class Game(DirectObject):
     def __init__(self, base, root: Path, args, settings):
         self.base = base
         self.root = root
@@ -44,10 +46,16 @@ class Game:
         base.render.setAntialias(AntialiasAttrib.MAuto)
         self.c = Canvas()
         self.tex = Texture("UI")
-        self.tex.setup2dTexture(1280, 720, Texture.T_unsigned_byte, Texture.F_rgba8)
+        size = (2048, 1024) if args.smoke and sys.platform == "win32" else (1280, 720)
+        self.tex.setup2dTexture(*size, Texture.T_unsigned_byte, Texture.F_rgba8)
         self.tex.setMinfilter(Texture.FT_linear)
         cm = CardMaker("instruments")
         cm.setFrameFullscreenQuad()
+        self.padding = None
+        if size != (1280, 720):
+            # The Windows software renderer only supports power-of-two textures.
+            cm.setUvRange((0, 0), (1280 / 2048, 720 / 1024))
+            self.padding = pg.Surface(size, pg.SRCALPHA)
         self.overlay = base.render2d.attachNewNode(cm.generate())
         self.overlay.setTexture(self.tex)
         self.overlay.setTransparency(TransparencyAttrib.MAlpha)
@@ -60,6 +68,7 @@ class Game:
         self.screen = "home"
         self.panel = ""
         self.testing = False
+        self.course_mode = "Manual"
         self.paused = False
         self.speed = 2
         self.rendering = True
@@ -82,7 +91,7 @@ class Game:
         )
         self.last = time.perf_counter()
         self.sync = True
-        base.accept("window-event", self.window_event)
+        self.accept("window-event", self.window_event)
 
     def window_event(self, window):
         if (
@@ -126,6 +135,7 @@ class Game:
         if name == "settings":
             self.settings_back = self.screen
         if name in ("tracks", "records"):
+            self.course_mode = "Manual"
             self.library = []
             self.page = self.highlight = 0
             courses = self.tracks.copy()
@@ -162,6 +172,9 @@ class Game:
             self.open_panel("lab")
 
     def open_panel(self, which):
+        self.inputs.keys.difference_update(
+            ("arrow_up", "arrow_down", "arrow_left", "arrow_right", "pad-face_a")
+        )
         self.panel = which
         self.c.focus = 0
         self.c.buttons = []
@@ -312,7 +325,10 @@ class Game:
         elif key.startswith("course:"):
             self.testing = False
             self.choose(self.library[self.page * 8 + int(key[7:])][0])
-            self.start("Manual")
+            self.start(self.course_mode)
+        elif key == "traincourses":
+            self.show("tracks")
+            self.course_mode = "Learning"
         elif key == "lab":
             self.start("Learning")
         elif key in ("panel", "graph"):
@@ -463,9 +479,9 @@ class Game:
                 self.editor.draw_files(c)
             else:
                 getattr(menus, screen)(self)
-        if self.paused and racing and not self.panel:
-            c.box(473, 312, 334, 74, NAVY)
-            c.text("PAUSED   /   P TO RESUME", 640, 349, 24, WHITE, 2, "center")
+        if self.paused and racing and (not self.panel or not s.automatic):
+            c.box(360, 312, 334, 74, NAVY)
+            c.text("PAUSED   /   P TO RESUME", 527, 349, 24, WHITE, 2, "center")
         if self.settings["metrics"]:
             c.box(38, 697, 745, 23, NAVY)
             c.text(self.metrics, 49, 708, 15, TEAL, 1)
@@ -476,7 +492,12 @@ class Game:
         aspect = self.base.getAspectRatio() / (16 / 9)
         scale = self.settings["scale"] / 100 if racing else 1
         self.overlay.setScale(scale * min(1, 1 / aspect), 1, scale * min(1, aspect))
-        self.tex.setRamImageAs(pg.image.tobytes(c.s, "RGBA", True), "RGBA")
+        surface = c.s
+        if self.padding is not None:
+            self.padding.fill((0, 0, 0, 0))
+            self.padding.blit(surface, (0, 304))
+            surface = self.padding
+        self.tex.setRamImage(pg.image.tobytes(surface, "BGRA", True))
 
     def frame(self, task):
         now = time.perf_counter()
@@ -494,8 +515,9 @@ class Game:
             self.fps = self.frames / self.total
             cpu = self.process.cpu_percent()
             ram = self.process.memory_info().rss // 1048576
+            gpu = gpu_usage() if self.settings["metrics"] else ""
             self.metrics = (
-                f"{self.fps:.0f} FPS      CPU {cpu:.0f}%      RAM {ram} MB      "
+                f"{self.fps:.0f} FPS      CPU {cpu:.0f}%      {gpu}RAM {ram} MB      "
                 f"{self.sps:.0f} STEPS/S      {self.sps / 120:.2f}x SIM"
             )
             self.total = self.frames = self.steps = 0
@@ -535,6 +557,7 @@ class Game:
         self.simulate(0.1)
         if self.session.race.car.speed <= 0:
             raise RuntimeError("No drive input")
+        self.inputs.keys.discard("w")
         self.key("escape")
         shot("pause")
         self.action("settings")
@@ -551,13 +574,20 @@ class Game:
         if self.session.race.ticks != ticks:
             raise RuntimeError("Pause failed")
         self.action("toggle")
+        self.action("set:render")
+        shot("simulation")
+        self.action("set:render")
         self.session.advance(8000)
         if self.session.ai.stats.completed < 1:
             raise RuntimeError("No learning result")
         self.key("g")
         shot("analytics")
+        self.action("mode:Competition")
+        if self.session.mode != "Competition" or self.session.ghost.time is None:
+            raise RuntimeError("Competition ghost missing")
         self.action("mode:Demonstration")
         self.simulate(0.1)
+        self.session.advance(1020)
         shot("race")
         self.session.advance(30000)
         self.simulate(0.01)
@@ -574,13 +604,15 @@ class Game:
 
 def launch(root, args):
     settings = read_settings(root)
+    if args.windowed:
+        settings.update(resolution=1, fullscreen=False)
     w, h = RESOLUTIONS[settings["resolution"]]
     opts = f"""window-title PolyRacer
 win-size {w} {h}
 fullscreen {int(settings["fullscreen"])}
 audio-library-name null
 sync-video true
-textures-power-2 none
+textures-power-2 {"up" if args.smoke and sys.platform == "win32" else "none"}
 show-frame-rate-meter false
 framebuffer-multisample 1
 multisamples 4
@@ -602,6 +634,7 @@ multisamples 4
             base.taskMgr.add(game.frame, "drive")
             base.run()
     finally:
+        game.ignoreAll()
         game.audio.stop()
         base.destroy()
 

@@ -73,12 +73,11 @@ class Input:
             self.keys.clear()
 
     def down(self, key):
+        if self.app.screen != "race" or self.app.panel:
+            if key == "pad-face_a" or key.startswith("arrow_"):
+                self.app.key("enter" if key == "pad-face_a" else key)
+                return
         self.keys.add(key)
-        if key == "pad-face_a":
-            if self.app.screen != "race" or self.app.panel:
-                self.app.key("enter")
-        elif key.startswith("arrow_"):
-            self.app.key(key)
 
     def read(self):
         def held(*args):
