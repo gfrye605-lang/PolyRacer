@@ -34,7 +34,15 @@ def build() -> None:
     run([*args, "main.py"])
 
     output = Path("dist/PolyRacer")
-    for document in ("README.md", "THIRD_PARTY_NOTICES.md"):
+    shutil.copytree("docs", output / "docs", dirs_exist_ok=True)
+    for document in (
+        "README.md",
+        "THIRD_PARTY_NOTICES.md",
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "DEVELOPMENT.md",
+        "TESTING_PLAN.md",
+    ):
         shutil.copy2(document, output)
     licenses = output / "LICENSES"
     shutil.copytree("LICENSES", licenses, dirs_exist_ok=True)

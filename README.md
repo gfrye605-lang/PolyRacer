@@ -196,7 +196,8 @@ from raw pixels. Training may plateau or fail on unfamiliar layouts.
   Software rendering averaged about 27 FPS at 1280×720 in a short Linux
   offscreen benchmark. The 60 FPS hardware target, native controller feel
   and real speakers still need hardware testing. Windows packaging is
-  automated, with Linux packaging and software-renderer checks run locally.
+  automated. GitHub Actions also passed the Python 3.12 Windows test suite,
+  eight drives and offscreen smoke test. Native desktop feel remains untested.
 
 See [Development](DEVELOPMENT.md) for design decisions and the track format,
 [Testing](TESTING_PLAN.md) for reproduction steps, [Changelog](CHANGELOG.md)

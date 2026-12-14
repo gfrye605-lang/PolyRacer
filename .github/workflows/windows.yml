@@ -2,6 +2,12 @@ name: Windows portable build
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/windows.yml"
+      - "tools/freeze.py"
+      - "tools/hooks/**"
+      - "requirements.txt"
   push:
     tags: ["v*.*.*"]
 
@@ -10,10 +16,13 @@ permissions:
 
 jobs:
   check:
+    # Pull requests already run ci.yml separately.
+    if: github.event_name != 'pull_request'
     uses: ./.github/workflows/ci.yml
 
   package:
     needs: check
+    if: "!cancelled() && (github.event_name == 'pull_request' || needs.check.result == 'success')"
     runs-on: windows-latest
     timeout-minutes: 20
     env:

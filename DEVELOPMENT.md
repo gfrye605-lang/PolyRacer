@@ -83,8 +83,10 @@ Use a clean supported Windows x64 environment. Run setup, install
 Keep the complete `dist/PolyRacer` directory together. From another directory
 launch the executable with `--validate`, `--smoke` and
 `--train --all --workers 2 --attempts 1`. Then test a normal game window.
-The workflow file `.github/workflows/windows.yml` exposes a manual artifact
-build and version-tag release path. For an approved release, the tag must
+The workflow file `.github/workflows/windows.yml` provides manual builds,
+checks pull requests that touch packaging or runtime requirements, and can
+publish a versioned release. The Windows-x64 artifact contains a second ZIP
+with the portable folder. For an approved release, the tag must
 match the project version with a leading v, initially `v0.1.0`. CI and the
 package checks must pass before the workflow creates the release. Review
 [third-party notices](THIRD_PARTY_NOTICES.md) before distributing.
