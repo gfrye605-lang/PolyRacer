@@ -19,6 +19,7 @@ def build() -> None:
         "--name=PolyRacer",
         "--onedir",
         "--noupx",
+        "--additional-hooks-dir=tools/hooks",
         "--add-data=assets:assets",
         "--add-data=data/tracks:data/tracks",
         f"--add-data={panda / 'etc'}:panda3d/etc",
@@ -37,9 +38,9 @@ def build() -> None:
         shutil.copy2(document, output)
     licenses = output / "LICENSES"
     shutil.copytree("LICENSES", licenses, dirs_exist_ok=True)
-    for package in ("panda3d", "psutil"):
+    for package in ("panda3d", "psutil", "pyinstaller"):
         info = distribution(package)
-        source = next(f for f in info.files if f.name in {"LICENSE", "LICENSE.txt"})
+        source = next(f for f in info.files if f.name in {"LICENSE", "LICENSE.txt", "COPYING.txt"})
         shutil.copy2(info.locate_file(source), licenses / f"{package}.txt")
     python = Path(sys.base_prefix if windows else sysconfig.get_path("stdlib"))
     shutil.copy2(python / "LICENSE.txt", licenses / "Python.txt")
