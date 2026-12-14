@@ -1,0 +1,56 @@
+{
+  "name": "Overdrive",
+  "theme": 4,
+  "width": 20,
+  "difficulty": "Medium",
+  "medals": [
+    35,
+    41,
+    50
+  ],
+  "pieces": [
+    {
+      "type": "straight",
+      "length": 240
+    },
+    {
+      "type": "bank_right",
+      "length": 210,
+      "angle": 105
+    },
+    {
+      "type": "straight",
+      "length": 100,
+      "checkpoint": true
+    },
+    {
+      "type": "bank_left",
+      "length": 230,
+      "angle": 105
+    },
+    {
+      "type": "straight",
+      "length": 230,
+      "checkpoint": true
+    },
+    {
+      "type": "bank_left",
+      "length": 250,
+      "angle": 150
+    },
+    {
+      "type": "straight",
+      "length": 160,
+      "checkpoint": true
+    },
+    {
+      "type": "bank_right",
+      "length": 200,
+      "angle": 120
+    },
+    {
+      "type": "straight",
+      "length": 200
+    }
+  ]
+}

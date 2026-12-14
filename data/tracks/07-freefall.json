@@ -1,0 +1,65 @@
+{
+  "name": "Freefall",
+  "theme": 6,
+  "width": 16,
+  "difficulty": "Hard",
+  "medals": [
+    44,
+    51,
+    60
+  ],
+  "pieces": [
+    {
+      "type": "straight",
+      "length": 220
+    },
+    {
+      "type": "drop",
+      "length": 400,
+      "checkpoint": true
+    },
+    {
+      "type": "straight",
+      "length": 160
+    },
+    {
+      "type": "jump"
+    },
+    {
+      "type": "straight",
+      "length": 100,
+      "checkpoint": true
+    },
+    {
+      "type": "bank_right",
+      "length": 170,
+      "angle": 90
+    },
+    {
+      "type": "drop",
+      "length": 370,
+      "checkpoint": true
+    },
+    {
+      "type": "straight",
+      "length": 220
+    },
+    {
+      "type": "jump"
+    },
+    {
+      "type": "straight",
+      "length": 160,
+      "checkpoint": true
+    },
+    {
+      "type": "left",
+      "length": 160,
+      "angle": 90
+    },
+    {
+      "type": "straight",
+      "length": 120
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "name": "Inversion",
+  "theme": 5,
+  "width": 18,
+  "difficulty": "Hard",
+  "medals": [
+    38,
+    45,
+    55
+  ],
+  "pieces": [
+    {
+      "type": "straight",
+      "length": 140,
+      "checkpoint": true
+    },
+    {
+      "type": "straight",
+      "length": 260
+    },
+    {
+      "type": "loop"
+    },
+    {
+      "type": "straight",
+      "length": 120,
+      "checkpoint": true
+    },
+    {
+      "type": "right",
+      "length": 200,
+      "angle": 105
+    },
+    {
+      "type": "straight",
+      "length": 120
+    },
+    {
+      "type": "left",
+      "length": 180,
+      "angle": 90
+    },
+    {
+      "type": "straight",
+      "length": 240,
+      "checkpoint": true
+    },
+    {
+      "type": "straight",
+      "length": 230
+    },
+    {
+      "type": "loop"
+    },
+    {
+      "type": "straight",
+      "length": 150
+    }
+  ]
+}

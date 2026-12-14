@@ -1,0 +1,60 @@
+{
+  "name": "Skyline",
+  "theme": 2,
+  "width": 20,
+  "difficulty": "Medium",
+  "medals": [
+    38.5,
+    44,
+    54
+  ],
+  "pieces": [
+    {
+      "type": "straight",
+      "length": 180
+    },
+    {
+      "type": "rise",
+      "length": 240,
+      "checkpoint": true
+    },
+    {
+      "type": "straight",
+      "length": 160
+    },
+    {
+      "type": "jump"
+    },
+    {
+      "type": "straight",
+      "length": 120,
+      "checkpoint": true
+    },
+    {
+      "type": "left",
+      "length": 230,
+      "angle": 90
+    },
+    {
+      "type": "straight",
+      "length": 260,
+      "checkpoint": true
+    },
+    {
+      "type": "jump"
+    },
+    {
+      "type": "straight",
+      "length": 120
+    },
+    {
+      "type": "right",
+      "length": 170,
+      "angle": 75
+    },
+    {
+      "type": "straight",
+      "length": 200
+    }
+  ]
+}
