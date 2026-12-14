@@ -61,10 +61,18 @@ class Replay:
     def load(cls, path: Path):
         result = cls()
         try:
+            if path.stat().st_size > 32_000_000:
+                raise ValueError
             raw = json.loads(path.read_text(encoding="utf8"))
             t = raw["time"]
             samples = raw["samples"]
-            if not math.isfinite(t) or t <= 0 or not isinstance(samples, list) or len(samples) < 2:
+            if (
+                type(t) not in (int, float)
+                or not 0 < t <= 86400
+                or not isinstance(samples, list)
+                or len(samples) < 2
+                or len(samples) != 1 + math.ceil(round(t / DT) / STRIDE)
+            ):
                 raise ValueError
             if any(
                 not isinstance(p, list)

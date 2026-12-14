@@ -105,7 +105,7 @@ class Session:
             if self.improved and race.finished:
                 self.rival = self.recording
                 self._store(self.ai.model)
-        elif not self.automatic and race.finished:
+        elif not self.automatic and race.finished and not race.respawns:
             if self.personal.time is None or race.time < self.personal.time:
                 self.improved = True
                 self.personal = self.recording
