@@ -7,7 +7,10 @@ from random import Random
 from typing import TYPE_CHECKING
 
 from panda3d.core import (
+    CardMaker,
     DepthTestAttrib,
+    PNMImage,
+    Texture,
     OmniBoundingVolume,
     ColorWriteAttrib,
     LineSegs,
@@ -114,12 +117,22 @@ class _Particles:
     """Pool drifting tire dust and brief spark bursts on a rail impact."""
 
     def __init__(self, parent: NodePath):
-        mesh = bodywork.Mesh()
-        corner = [(1, 0, 0), (0, 1, 0), (-1, 0, 0), (0, -1, 0)]
-        for i, p in enumerate(corner):
-            for z in (1, -1):
-                mesh.face("#ffffff", (0, 0, z), corner[i - 1], p)
-        prototype = mesh.node(parent, "particle")
+        # One reusable alpha mask for soft dust and compact hot sparks.
+        # A fan of opaque triangles leaves a row of diamonds in the chase view.
+        mask = PNMImage(32, 32, 4)
+        mask.fill(1, 1, 1)
+        for x in range(32):
+            for y in range(32):
+                distance2 = ((x - 15.5) ** 2 + (y - 15.5) ** 2) / (15.5**2)
+                mask.setAlpha(x, y, max(0, 1 - distance2) ** 1.65)
+        texture = Texture("falloff")
+        texture.load(mask)
+        quad = CardMaker("particle")
+        quad.setFrame(-1, 1, -1, 1)
+        prototype = parent.attachNewNode(quad.generate())
+        prototype.setTexture(texture)
+        prototype.setLightOff()
+        prototype.setBillboardPointEye()
         prototype.setTransparency(TransparencyAttrib.MAlpha)
         prototype.setDepthWrite(False)
         prototype.hide()
@@ -153,9 +166,9 @@ class _Particles:
         if slide and self.timer <= 0 and car.grounded and abs(car.speed) > 5:
             self.timer = 0.023
             for offset in (-0.9, 0.9):
-                pos = model.mount.getQuat().xform(Vec3(offset, -1.42, 0.15))
+                pos = model.mount.getQuat().xform(Vec3(offset, -1.42, 0.31))
                 self._emit(
-                    center + pos, frame.up * rand(1, 2) + frame.right * rand(-1.8, 1.8), False
+                    center + pos, frame.up * rand(2.4, 3.2) + frame.right * rand(-1.8, 1.8), False
                 )
         for node, (velocity, remaining, spark) in tuple(self.live.items()):
             remaining -= dt * (3.2 if spark else 2.5)
@@ -166,10 +179,10 @@ class _Particles:
                 continue
             node.setPos(node.getPos() + velocity * dt)
             if spark:
-                node.setScale(0.052, 0.12, 0.052)
+                node.setScale(0.066, 1, 0.106)
                 node.setColor(1, 0.58 + remaining * 0.32, 0.25, remaining)
             else:
-                node.setScale(0.12 + 0.61 * (1 - remaining))
+                node.setScale(0.34 + 1.18 * (1 - remaining))
                 node.setColor(0.89, 0.93, 1, 0.58 * remaining)
             self.live[node] = (velocity, remaining, spark)
 
