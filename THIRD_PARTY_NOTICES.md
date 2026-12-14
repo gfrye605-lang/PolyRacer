@@ -48,3 +48,9 @@ redistribution.
   Its [GPL v2 or later terms](https://pyinstaller.org/en/stable/license.html)
   include the bootloader exception. Its runtime hooks use Apache 2.0. The
   build copies PyInstaller's licensing terms to `LICENSES/pyinstaller.txt`.
+
+## Optional developer telemetry
+
+The optional [nvidia-ml-py 13.580.82](https://pypi.org/project/nvidia-ml-py/13.580.82/)
+bindings query NVIDIA's driver for GPU utilization. They are not required for
+graphics or training and are not installed by the standard build workflow.
