@@ -17,6 +17,10 @@ if [ ! -x .venv/bin/python ]; then
     echo "Install Python 3.11-3.13 with venv support, then run ./setup.sh again." >&2
     exit 1
 fi
+# A previous install can leave a partial venv if python3-venv was missing.
+if ! .venv/bin/python -m pip --version >/dev/null 2>&1; then
+    .venv/bin/python -m ensurepip
+fi
 .venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
 .venv/bin/python -m pip check
 echo "Ready. Run ./launch.sh to play or ./train.sh for headless training."
