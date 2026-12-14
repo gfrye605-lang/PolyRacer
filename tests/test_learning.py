@@ -97,6 +97,17 @@ class LearningTests(unittest.TestCase):
         self.assertIsNone(stats.average)
         self.assertEqual(stats.duration, race.time)
 
+    def test_finish_reward_above_all_incomplete_attempts(self):
+        # Simulate many impacts to stress the lower bound for valid finishes.
+        race = Race(self.straight)
+        ai = Learner(self.straight, self.root)
+        race.crashes = 200
+        while not ai.done:
+            race.step(Controls(throttle=1))
+            ai.update(race)
+        self.assertTrue(race.finished)
+        self.assertGreater(ai.reward, race.track.length + 40 * len(race.track.checkpoints) + 100)
+
     def test_evolution_improves_and_replays_best_after_reload(self):
         initial = drive(self.agent, True)
         self.assertTrue(initial.finished)

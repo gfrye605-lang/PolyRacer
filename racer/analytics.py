@@ -139,6 +139,7 @@ def draw(app) -> None:
     ai, race = session.ai, session.race
     stats = ai.stats
     c.box(740, 28, 510, 662, NAVY)
+    c.box(740, 28, 510, 4, RED)
     c.text("ANALYTICS", LEFT, 64, 34, WHITE, 3)
     c.button(1037, 47, 105, 35, "Controls", "panel", size=17)
     c.button(1150, 47, 80, 35, "Close", "closepanel", size=17)

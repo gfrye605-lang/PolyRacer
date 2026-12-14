@@ -384,10 +384,16 @@ class Learner:
             self.reward += clamp(14 - race.impact, -6, 6) * progress
         self._in_air = not car.grounded
         self._crashes = race.crashes
+        # Reserve a disjoint reward range for valid finishes, even on custom
+        # tracks with frequent landings or unusually costly recoveries.
+        ceiling = self.track.length + 40 * len(self.track.checkpoints) + 100
         if race.finished:
             self.reward += 1_000 + 5 * self.track.length / max(race.time, DT)
+            self.reward = max(ceiling + 1, self.reward)
             self.done = True
-        elif race.failed or self._stuck > 4 or race.time > 20 + self.track.length / 8:
+            return
+        self.reward = min(ceiling, self.reward)
+        if race.failed or self._stuck > 4 or race.time > 20 + self.track.length / 8:
             self.reward -= 150
             self._costs[index] += 25
             self.done = True
